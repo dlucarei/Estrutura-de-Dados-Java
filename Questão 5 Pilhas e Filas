@@ -1,0 +1,67 @@
+public class Fila {
+    private int[] elementos;
+    private int frente;
+    private int fim;
+    private int tamanho;
+    private int capacidade;
+
+    public Fila(int capacidade) {
+        this.capacidade = capacidade;
+        elementos = new int[capacidade];
+        frente = 0;
+        fim = 0;
+        tamanho = 0;
+    }
+
+    public void enqueue(int valor) {
+        if (tamanho == capacidade) {
+            System.out.println("Fila cheia! Não é possível adicionar o elemento.");
+        } else {
+            elementos[fim] = valor;
+            fim = (fim + 1) % capacidade; // circular
+            tamanho++;
+        }
+    }
+
+    public int dequeue() {
+        if (isEmpty()) {
+            System.out.println("Fila vazia! Não há elemento para remover.");
+            return -1; // valor de erro
+        } else {
+            int valor = elementos[frente];
+            frente = (frente + 1) % capacidade; // circular
+            tamanho--;
+            return valor;
+        }
+    }
+
+    public int peek() {
+        if (isEmpty()) {
+            System.out.println("Fila vazia! Não há elemento para exibir.");
+            return -1;
+        } else {
+            return elementos[frente];
+        }
+    }
+
+    public boolean isEmpty() {
+        return tamanho == 0;
+    }
+
+    public static void main(String[] args) {
+        Fila fila = new Fila(5); // fila de tamanho 5
+
+        // Inserindo três valores
+        fila.enqueue(10);
+        fila.enqueue(20);
+        fila.enqueue(30);
+
+        // Exibindo o primeiro elemento
+        System.out.println("Primeiro elemento: " + fila.peek());
+
+        // Removendo e exibindo todos os elementos
+        while (!fila.isEmpty()) {
+            System.out.println("Removendo elemento: " + fila.dequeue());
+        }
+    }
+}
