@@ -1,0 +1,51 @@
+import java.util.LinkedList;
+
+class Pilha<T> {
+    private LinkedList<T> lista = new LinkedList<>();
+
+    public void empilhar(T elemento) {
+        lista.addFirst(elemento);
+    }
+
+    public T desempilhar() {
+        return lista.isEmpty() ? null : lista.removeFirst();
+    }
+
+    public boolean estaVazia() {
+        return lista.isEmpty();
+    }
+}
+
+class Fila<T> {
+    private LinkedList<T> lista = new LinkedList<>();
+
+    public void enfileirar(T elemento) {
+        lista.addLast(elemento);
+    }
+
+    public T desenfileirar() {
+        return lista.isEmpty() ? null : lista.removeFirst();
+    }
+
+    public boolean estaVazia() {
+        return lista.isEmpty();
+    }
+}
+
+public class Hospital {
+    public static void main(String[] args) {
+        Pilha<String> exames = new Pilha<>();
+
+        exames.empilhar("Exame de Sangue");
+        exames.empilhar("Raio-X");
+        exames.empilhar("Ressonância Magnética");
+        exames.empilhar("Ultrassom");
+
+        System.out.println("Exames no fim do dia (do último para o primeiro):");
+        while (!exames.estaVazia()) {
+            System.out.println(exames.desempilhar());
+        }
+    }
+}
+
+//Usaria pilha implementada com lista encadeada, porque a pilha garante a ordem inversa de saída dos exames e a lista encadeada pernite eu manipular a dinâmica sem limitação de tamanho
