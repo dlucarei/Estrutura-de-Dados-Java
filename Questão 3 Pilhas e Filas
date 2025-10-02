@@ -1,0 +1,1 @@
+//As tarefas serão executadas primeiro as prioritárias da pilha, em ordem e depois as tarefas normais da fila,  primeira que entrou é a primeira a sair. Porque a pilha dá prioridade às urgentes e inverte a ordem delas, enquanto a fila mantém a ordem cronológica das demais.
